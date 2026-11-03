@@ -1,10 +1,10 @@
 import world from '../images/world.png';
 
 export default function Navbar() {
-  return(
+  return (
     <nav className="nav">
       <img src={world} alt="world" />
-      <h3 className='nav--title'>my travel journal.</h3>
+      <h3 className="nav--title">my travel journal.</h3>
     </nav>
-  )
+  );
 }

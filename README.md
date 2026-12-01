@@ -1,5 +1,26 @@
 # Scrimba Travel Journal Project {Watamu, Kenya}
 
+> **Exciting Places Visited — full-stack version (branch `feature/places-fullstack-mongodb`)**
+>
+> This repo is being generalised from a single Watamu travel journal into a
+> full-stack "exciting places visited" app: places (Lelan, Eldoret, Nairobi,
+> Watamu to start) are stored in MongoDB, rendered from an Express API, and
+> new places/stops/photos can be added through a form. See
+> [BUILD_REPORT.md](BUILD_REPORT.md) for what changed, how to run it, and
+> what is still pending (Atlas/Cloudinary accounts, real details for
+> Lelan/Eldoret/Nairobi, deployment).
+>
+> Quick start (dev fallback — no accounts needed):
+>
+> ```bash
+> npm install
+> cd server && npm install && npm start   # API on http://localhost:5001
+> cd .. && npm run dev                    # frontend on http://localhost:5173
+> ```
+>
+> The original journal below is unchanged in spirit — the 7 Watamu stops
+> are now seed data in `server/seedData.js`.
+
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
 This is a solution to the [Scrimba Travel Journal React Project Course on Scrimba](https://scrimba.com/learn/learnreact/react-section-3-solo-project).
@@ -125,6 +146,24 @@ const src = require(`../images/${props.imgUrl}`);
 - Better turnaround time -- simple stuff but worked on it for a while
 
 - Less Code (code cleanup)
+
+## Deployment (free tier) — planned, not done yet
+
+Nothing is deployed from this branch yet — deployment needs Lesley's
+accounts and clicks. The plan, all free:
+
+| Part | Service | Free tier | Catch |
+| --- | --- | --- | --- |
+| Frontend (Vite + React + TS) | Vercel Hobby | $0, personal use | — |
+| Backend (Express API) | Render free web service | $0, 512 MB RAM, 750 hrs/month | Sleeps after 15 min idle; ~1 min to wake up |
+| Database | MongoDB Atlas Free (M0) | $0 forever, 512 MB, 100 ops/sec | Pauses after 30 days idle |
+| Photos | Cloudinary free | 25 credits/month, no card required (1 credit = 1 GB storage or 1 GB bandwidth or 1,000 transformations) | Shared credit pool |
+
+Steps when ready: create the Atlas cluster and run `npm run seed` in
+`server/`; create the Cloudinary account and put its keys in the
+Render environment; deploy the API on Render with `MONGODB_URI` and
+`CLOUDINARY_*` set; deploy the frontend on Vercel with `VITE_API_URL`
+pointing at the Render URL. See `BUILD_REPORT.md` and `server/README.md`.
 
 ## Author
 
